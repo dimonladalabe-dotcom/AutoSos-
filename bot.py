@@ -79,7 +79,7 @@ URGENCY_TYPES = [
 PAYER_TYPES = [
     "Готівка",
     "Картка",
-    "БН",
+    "Безготівково",
 ]
 
 LOADING_PHONE_OPTIONS = [
@@ -1366,7 +1366,7 @@ def build_client_summary(data: dict) -> str:
     ])
 
     payer_line = f"<b>💰 Спосіб оплати:</b> {safe_text(data.get('payer_type'))}"
-    if data.get("payer_type") == "БН" and data.get("payer_details"):
+    if data.get("payer_type") == "Безготівково" and data.get("payer_details"):
         payer_line += f" - {safe_text(data.get('payer_details'))}"
     lines.append(payer_line)
 
@@ -1422,7 +1422,7 @@ def build_admin_summary(user: types.User, data: dict, order_id: int, profile: Op
         lines.append(f"<b>🕐 Час:</b> {safe_text(data.get('scheduled_time'))}")
 
     payer_line = f"<b>💰 Спосіб оплати:</b> {safe_text(data.get('payer_type'))}"
-    if data.get("payer_type") == "БН" and data.get("payer_details"):
+    if data.get("payer_type") == "Безготівково" and data.get("payer_details"):
         payer_line += f" - {safe_text(data.get('payer_details'))}"
     lines.append(payer_line)
 
@@ -1580,19 +1580,19 @@ async def cmd_start(message: Message, state: FSMContext):
 
     photo_path = BASE_DIR / "welcome.png"
     caption_text = (
-        "<b>AutoSos Kyiv</b> — ваш надійний помічник на дорозі у Києві 🚗\n\n"
-        "Застрягли? Потрібна евакуація або перевезення? Ми поруч!\n\n"
-        "Що ми робимо:\n"
+        "<b>AutoSos Kyiv</b> — допомога на дорозі по Києву 🏙\n\n"
+        "Авто зламалось? Потрібен евакуатор або кран? Оформлюй прямо тут!\n\n"
+        "Наші послуги:\n"
         "🚛 Евакуатор\n"
         "📦 Вантажні перевезення\n"
         "🏗 Гідравлічна платформа\n"
         "🔩 Кран-маніпулятор\n\n"
-        "⚡ Швидко виїжджаємо\n"
-        "📍 Працюємо по всій Україні\n"
-        "🕐 Завжди на зв'язку\n\n"
+        "🗺 Київ та найближчі райони\n"
+        "⚡ Виїжджаємо швидко\n"
+        "📞 Диспетчер завжди на зв'язку\n\n"
         "ℹ️ Інструкція: /help\n"
         "👤 Профіль: /profile\n"
-        "🚀 Зробити замовлення: /order"
+        "🚀 Замовити: /order"
     )
 
     try:
@@ -1617,18 +1617,17 @@ async def help_command(message: Message):
         return
 
     help_text = (
-        "<b>Як викликати AutoSos Kyiv?</b>\n\n"
-        "1️⃣ Натисніть <b>/order</b> — вкажіть ім'я та номер телефону.\n"
-        "2️⃣ Оберіть послугу: Евакуатор, Вантажні перевезення, Гідравлічна платформа або Кран-маніпулятор.\n"
-        "3️⃣ Вкажіть авто або вантаж, марку/модель, габарити та вагу (якщо потрібно).\n"
-        "4️⃣ Терміново або на конкретний час — обирайте зручний варіант.\n"
-        "5️⃣ Вкажіть адреси — текстом або через карту прямо в боті.\n"
-        "6️⃣ За потреби додайте телефони на адресах та фото.\n"
-        "7️⃣ Оберіть спосіб оплати: <b>Готівка</b> або <b>БН</b>.\n"
-        "8️⃣ Перевірте заявку та натисніть <b>✅ Підтвердити</b>.\n\n"
-        "Диспетчер отримає заявку і зв'яжеться з вами найближчим часом.\n\n"
-        "👤 Профіль та історія замовлень: <b>/profile</b>\n\n"
-        "Є питання? Зверніться до підтримки через профіль — ми завжди на зв'язку."
+        "<b>Як замовити послугу AutoSos Kyiv?</b>\n\n"
+        "1️⃣ Натисніть <b>/order</b> — вкажіть ім'я та телефон.\n"
+        "2️⃣ Оберіть тип послуги — Евакуатор, Перевезення, Платформа або Кран.\n"
+        "3️⃣ Вкажіть авто або вантаж і деталі.\n"
+        "4️⃣ Зараз або пізніше — оберіть зручний час.\n"
+        "5️⃣ Адреса звідки і куди — текстом або через карту.\n"
+        "6️⃣ Додайте фото якщо потрібно.\n"
+        "7️⃣ Оплата: <b>Готівка</b> або <b>Безготівково</b>.\n"
+        "8️⃣ Підтвердіть — диспетчер передзвонить.\n\n"
+        "👤 Ваші замовлення: <b>/profile</b>\n\n"
+        "Питання? Підтримка доступна через профіль."
     )
     await message.answer(help_text, parse_mode="HTML")
 
@@ -2529,8 +2528,8 @@ async def process_payer_type(message: Message, state: FSMContext):
         await show_confirmation(message, state)
         return
 
-    if text == "БН":
-        await state.update_data(payer_type="БН")
+    if text == "Безготівково":
+        await state.update_data(payer_type="Безготівково")
         await message.answer(
             "Вкажіть назву платника та код ЄДРПОУ або ІНН через кому.\n"
             "Приклад: ТОВ Компанія, 12345678",
