@@ -40,7 +40,7 @@ SUPPORT_PHONE = os.getenv("SUPPORT_PHONE", "")
 DATABASE_URL = os.getenv("DATABASE_URL", "")
 GOOGLE_SPREADSHEET_ID = os.getenv("GOOGLE_SPREADSHEET_ID", "")
 GOOGLE_CREDENTIALS_JSON = os.getenv("GOOGLE_CREDENTIALS", "")
-COMPANY_NAME = os.getenv("COMPANY_NAME", "AutoSos")
+COMPANY_NAME = os.getenv("COMPANY_NAME", "AutoSos Kyiv")
 
 BASE_DIR = Path(__file__).resolve().parent
 BANNED_USERS_FILE = BASE_DIR / "banned_users.json"
@@ -1580,7 +1580,7 @@ async def cmd_start(message: Message, state: FSMContext):
 
     photo_path = BASE_DIR / "welcome.png"
     caption_text = (
-        "<b>AutoSos</b> — ваш надійний помічник на дорозі 🚗\n\n"
+        "<b>AutoSos Kyiv</b> — ваш надійний помічник на дорозі у Києві 🚗\n\n"
         "Застрягли? Потрібна евакуація або перевезення? Ми поруч!\n\n"
         "Що ми робимо:\n"
         "🚛 Евакуатор\n"
@@ -1617,7 +1617,7 @@ async def help_command(message: Message):
         return
 
     help_text = (
-        "<b>Як викликати AutoSos?</b>\n\n"
+        "<b>Як викликати AutoSos Kyiv?</b>\n\n"
         "1️⃣ Натисніть <b>/order</b> — вкажіть ім'я та номер телефону.\n"
         "2️⃣ Оберіть послугу: Евакуатор, Вантажні перевезення, Гідравлічна платформа або Кран-маніпулятор.\n"
         "3️⃣ Вкажіть авто або вантаж, марку/модель, габарити та вагу (якщо потрібно).\n"
@@ -3030,7 +3030,7 @@ async def profile_support_callback(call: CallbackQuery):
 
     await replace_callback_message(
         call,
-        "📞 <b>Підтримка AutoSos</b>\n\n"
+        "📞 <b>Підтримка AutoSos Kyiv</b>\n\n"
         "Зв'яжіться з диспетчером будь-яким зручним способом:\n\n"
         "📱 <a href=\"tel:+380995292222\">099 529 22 22</a>\n"
         "📱 <a href=\"tel:+380735292222\">073 529 22 22</a>",
