@@ -3032,8 +3032,9 @@ async def profile_support_callback(call: CallbackQuery):
         call,
         "📞 <b>Підтримка AutoSos Kyiv</b>\n\n"
         "Зв'яжіться з диспетчером будь-яким зручним способом:\n\n"
-        "📱 <a href=\"tel:+380995292222\">099 529 22 22</a>\n"
-        "📱 <a href=\"tel:+380735292222\">073 529 22 22</a>",
+        "📱 <a href=\"tel:+380504681515\">050 468-15-15</a>\n"
+        "📱 <a href=\"tel:+380632871515\">063 287-15-15</a>\n"
+        "📱 <a href=\"tel:+380965851515\">096 585-15-15</a>",
         reply_markup=get_profile_keyboard(),
         parse_mode="HTML",
     )
